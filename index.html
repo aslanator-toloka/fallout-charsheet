@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Лист персонажа — Fallout Classic</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Лист персонажа внутри Owlbear Rodeo.
+   Та же «полевая» типографика, что в книге и на печатном листе: узкие заглавные
+   заголовки, планка акцента слева, срезанный угол, никаких скруглений.
+   Отличие от печати одно: здесь не линии под ручку, а поля ввода, и всё это
+   живёт в узкой колонке поповера, поэтому страница идёт одним столбцом. */
+
+:root {
+  --accent: #8fbd72;
+  --bg: #1c211f;
+  --panel: #242b28;
+  --field: #1a1f1d;
+  --fg: #e7ece8;
+  --dim: #9aa39e;
+  --line: #3a423e;
+  --heading: "Roboto Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  --sans: "PT Sans", "Segoe UI", Arial, sans-serif;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #e7e9e5;
+  --panel: #fbfcfa;
+  --field: #fff;
+  --fg: #202624;
+  --dim: #59615e;
+  --line: #cbd1cd;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.3 var(--sans);
+  overscroll-behavior: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* ------------------------------------------------------------------ каркас */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Поповер Owlbear Rodeo — узкая колонка; когда лист открыт в обычном окне,
+   держим ту же ширину, иначе таблицы разъезжаются на весь экран. */
+.who,
+.tabs,
+.pages,
+.state-note {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+}
+
+.who .name {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding: 2px 0;
+  font: 700 15px/1.1 var(--heading);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.who .name:hover {
+  border-bottom-color: var(--line);
+}
+
+.who .name:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.who select {
+  max-width: 45%;
+  background: var(--field);
+  border: 1px solid var(--line);
+  padding: 3px 4px;
+}
+
+.icon {
+  flex: none;
+  width: 26px;
+  height: 24px;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--dim);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.icon:hover {
+  border-color: var(--line);
+  color: var(--fg);
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 8px;
+}
+
+.tabs button {
+  flex: 1;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 5px 4px 6px;
+  color: var(--dim);
+  font: 700 11px/1 var(--heading);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+
+.tabs button[aria-selected="true"] {
+  color: var(--fg);
+  border-bottom-color: var(--accent);
+}
+
+.pages {
+  padding: 8px 8px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.page[hidden] {
+  display: none;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Колонки печатного листа в узком поповере не нужны: разворачиваем в поток. */
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.blk {
+  background: var(--panel);
+  padding: 6px 8px 8px;
+}
+
+.state-note {
+  padding: 5px 8px;
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg));
+  color: var(--fg);
+  font-size: 11.5px;
+}
+
+/* ------------------------------------------------------------------ заголовки */
+
+.bh {
+  margin: 0 0 6px -8px;
+  padding: 2px 16px 2px 11px;
+  width: fit-content;
+  max-width: calc(100% + 8px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--accent) 26%, var(--panel));
+  font: 700 11px/1.2 var(--heading);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+}
+
+.bh::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--accent);
+}
+
+.bnote,
+.hint {
+  margin: 0 0 5px;
+  color: var(--dim);
+  font-size: 11px;
+}
+
+/* ------------------------------------------------------------------ поля */
+
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.field .lab,
+.stat .lab,
+.track .lab {
+  flex: none;
+  color: var(--dim);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+input.v {
+  min-width: 0;
+  width: 100%;
+  background: var(--field);
+  border: 1px solid var(--line);
+  padding: 3px 5px;
+}
+
+input.v:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+input.num {
+  width: 3.2em;
+  flex: none;
+  text-align: center;
+  padding: 3px 2px;
+}
+
+.of {
+  color: var(--dim);
+  font-size: 11px;
+}
+
+/* ------------------------------------------------------------------ показатели */
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.stat,
+.track {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.track .pips {
+  flex-wrap: wrap;
+}
+
+/* ------------------------------------------------------------------ кружки */
+
+.pips {
+  display: flex;
+  gap: 3px;
+}
+
+.pip {
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.pip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.piplist {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.piprow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.piprow .nm {
+  flex: 1;
+  min-width: 0;
+}
+
+.levels {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lvl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lvl .n {
+  color: var(--dim);
+  font-size: 11px;
+  width: 1em;
+}
+
+.lvl .txt {
+  font-size: 11.5px;
+}
+
+/* ------------------------------------------------------------------ таблицы */
+
+table.t {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.t th {
+  padding: 1px 3px;
+  color: var(--dim);
+  font: 700 10px/1.2 var(--heading);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  text-align: left;
+}
+
+table.t td {
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+table.t td input {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 3px 3px;
+}
+
+table.t td input:focus {
+  outline: none;
+  background: color-mix(in srgb, var(--accent) 14%, var(--panel));
+}
+
+table.t tr.pre td.nm,
+table.t td.nm {
+  padding: 3px;
+  color: var(--dim);
+  font-size: 11.5px;
+}
+
+td.del {
+  width: 18px;
+}
+
+td.del button {
+  width: 18px;
+  height: 18px;
+  background: none;
+  border: none;
+  color: var(--line);
+  cursor: pointer;
+  line-height: 1;
+}
+
+tr:hover td.del button {
+  color: var(--dim);
+}
+
+td.del button:hover {
+  color: #e58b7c;
+}
+
+.add {
+  margin-top: 4px;
+  background: none;
+  border: 1px solid var(--line);
+  padding: 2px 8px;
+  color: var(--dim);
+  font: 700 10px/1.4 var(--heading);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+
+.add:hover {
+  color: var(--fg);
+  border-color: var(--accent);
+}
+
+/* карточка: широкая строка таблицы, развёрнутая в подписанные поля */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  padding: 5px 20px 6px 7px;
+  background: var(--field);
+  border-left: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.card .field {
+  flex: 1 1 86px;
+  min-width: 0;
+  align-items: baseline;
+}
+
+.card .field.full {
+  flex: 1 0 100%;
+}
+
+.card input {
+  width: 100%;
+  min-width: 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: 2px 2px 1px;
+}
+
+.card input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.card button.del {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  background: none;
+  border: none;
+  color: var(--line);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.card:hover button.del {
+  color: var(--dim);
+}
+
+.card button.del:hover {
+  color: #e58b7c;
+}
+
+/* навыки: значение характеристики стоит в строке группы, итог считается сам */
+table.skills td.nm {
+  color: var(--fg);
+  font-size: 12px;
+}
+
+table.skills tr.grp td.nm {
+  font: 700 11px/1.3 var(--heading);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+table.skills td {
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+
+table.skills td.c {
+  width: 3.6em;
+  text-align: center;
+}
+
+table.skills td.c input {
+  text-align: center;
+  background: color-mix(in srgb, var(--field) 70%, transparent);
+}
+
+.sum {
+  display: block;
+  padding: 3px;
+  text-align: center;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ прочее */
+
+.dice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.die {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.die .rank {
+  color: var(--dim);
+  font: 700 11px/1 var(--heading);
+}
+
+textarea.notes {
+  width: 100%;
+  min-height: 62px;
+  resize: vertical;
+  background: var(--field);
+  border: 1px solid var(--line);
+  padding: 4px 5px;
+}
+
+/* ------------------------------------------------------------------ обмен */
+
+dialog {
+  width: min(90vw, 460px);
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  padding: 10px;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, .55);
+}
+
+dialog textarea {
+  width: 100%;
+  height: 40vh;
+  background: var(--field);
+  border: 1px solid var(--line);
+  padding: 5px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+}
+
+.dlg-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.dlg-buttons button {
+  background: none;
+  border: 1px solid var(--line);
+  padding: 3px 10px;
+  cursor: pointer;
+}
+
+.dlg-buttons button:hover {
+  border-color: var(--accent);
+}
+
+.warn {
+  color: #e58b7c;
+  font-size: 11px;
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="who">
+    <input id="name" class="name" placeholder="Персонаж" autocomplete="off">
+    <select id="picker" hidden title="Чей лист смотреть"></select>
+    <button id="share" class="icon" type="button" title="Выгрузить, загрузить или очистить лист">⇅</button>
+  </div>
+  <div class="tabs" id="tabs"></div>
+</div>
+<p id="standalone" class="state-note" hidden>Лист открыт вне Owlbear Rodeo — всё сохраняется только в этом браузере.</p>
+<p id="warning" class="state-note warn" hidden></p>
+<div class="pages" id="pages"></div>
+
+<dialog id="exchange">
+  <p class="bnote" id="size"></p>
+  <textarea id="json" spellcheck="false"></textarea>
+  <div class="dlg-buttons">
+    <button id="clear" type="button">Очистить лист</button>
+    <button id="copy" type="button">Скопировать</button>
+    <button id="paste" type="button">Загрузить из поля</button>
+    <button id="close" type="button">Закрыть</button>
+  </div>
+</dialog>
+
+<script id="sheet-schema" type="application/json">{"_note":"Лист персонажа. Содержимое — здесь, вёрстка — в tools/sheet/build.py → docs/charsheet.html. Формул на листе нет: игрок пишет готовые значения. Блоки: row (колонки), fields, boxes, skills, pips, table, dice, notes. Каждая страница занимает ровно один A4: добавили строк — проверьте сборкой, что лист не уехал на третью полосу.","title":"Лист персонажа","subtitle":"Fallout Classic","pages":[{"id":"front","title":"Персонаж","color":"green","blocks":[{"t":"fields","items":[{"label":"Игрок","w":2,"id":"front/fields/Игрок"},{"label":"Персонаж","w":3,"id":"front/fields/Персонаж"},{"label":"Раса","w":2,"id":"front/fields/Раса"},{"label":"Типаж","w":2,"id":"front/fields/Типаж"},{"label":"Размер","w":1,"id":"front/fields/Размер"}]},{"t":"row","cols":[[{"t":"skills","title":"Характеристики","cols":["Очки","Хар.","Итог"],"attr_col":1,"groups":[{"attr":"Сила","items":[{"name":"Выносливость","id":"front/Характеристики/Сила/Выносливость"},{"name":"Атлетика","id":"front/Характеристики/Сила/Атлетика"},{"name":"Угроза","id":"front/Характеристики/Сила/Угроза"}],"id":"front/Характеристики/Сила"},{"attr":"Ловкость","items":[{"name":"Скрытность","id":"front/Характеристики/Ловкость/Скрытность"},{"name":"Плутовство","id":"front/Характеристики/Ловкость/Плутовство"},{"name":"Координация","id":"front/Характеристики/Ловкость/Координация"}],"id":"front/Характеристики/Ловкость"},{"attr":"Интеллект","items":[{"name":"Ремонт","id":"front/Характеристики/Интеллект/Ремонт"},{"name":"Наука","id":"front/Характеристики/Интеллект/Наука"},{"name":"Медицина","id":"front/Характеристики/Интеллект/Медицина"},{"name":"Внимание","id":"front/Характеристики/Интеллект/Внимание"}],"id":"front/Характеристики/Интеллект"},{"attr":"Характер","items":[{"name":"Выживание","id":"front/Характеристики/Характер/Выживание"},{"name":"Красноречие","id":"front/Характеристики/Характер/Красноречие"},{"name":"Воля","id":"front/Характеристики/Характер/Воля"}],"id":"front/Характеристики/Характер"}],"sum_col":2}],[{"t":"boxes","title":"Показатели","items":[{"label":"Здоровье","of":true,"id":"front/Показатели/Здоровье"},{"label":"Удача","of":true,"id":"front/Показатели/Удача"},{"label":"Уклонение","id":"front/Показатели/Уклонение"},{"label":"Урон в ближнем бою","wide":true,"id":"front/Показатели/Урон в ближнем бою"}]},{"t":"pips","title":"Специализации","pips":3,"note":"Значение прибавляется к урону подходящего оружия.","items":[{"name":"Боевые искусства","id":"front/Специализации/Боевые искусства"},{"name":"Лёгкое оружие","id":"front/Специализации/Лёгкое оружие"},{"name":"Тяжёлое оружие","id":"front/Специализации/Тяжёлое оружие"},{"name":"Энергетическое оружие","id":"front/Специализации/Энергетическое оружие"},{"name":"Метательное оружие","id":"front/Специализации/Метательное оружие"},{"name":"Ловушки","id":"front/Специализации/Ловушки"}]},{"t":"boxes","title":"Развитие","items":[{"label":"Уровень","id":"front/Развитие/Уровень"}],"tracks":[{"label":"Опыт","pips":10,"note":"10 — новый уровень","id":"front/Развитие/Опыт"}]},{"t":"fields","title":"Силовая броня","items":[{"label":"Запас прочности","w":2,"of":true,"id":"front/Силовая броня/Запас прочности"}]}]]},{"t":"table","title":"Оружие","head":["Оружие","Урон","Спец.","Дист.","Сила","Слоты","Патрон","Свойства"],"widths":[22,9,8,8,6,6,13,28],"rows":4,"id":"front/Оружие"},{"t":"table","title":"Броня","head":["Броня","Обыч.","Энерг.","Рад.","Слоты","Покрытие","Свойства"],"widths":[24,8,8,8,7,19,26],"rows":4,"note":"При выстреле в голову вычитается броня шлема.","id":"front/Броня"},{"t":"table","title":"Способности","head":["Способность","Что даёт"],"widths":[28,72],"rows":4,"extra_rows":[{"label":"Типаж","id":"front/Способности/Типаж"},{"label":"Журнал","id":"front/Способности/Журнал"}],"id":"front/Способности"}]},{"id":"back","title":"Снаряжение и состояние","color":"green","blocks":[{"t":"row","cols":[[{"t":"fields","title":"Кто он такой","stacked":true,"items":[{"label":"Идеал","id":"back/Кто он такой/Идеал"},{"label":"Мечта","id":"back/Кто он такой/Мечта"},{"label":"Дурная черта","id":"back/Кто он такой/Дурная черта"}]}],[{"t":"table","title":"Связи","head":["Персонаж","Что связывает"],"widths":[30,70],"rows":3,"id":"back/Связи"}]]},{"t":"row","cols":[[{"t":"table","title":"Инвентарь","head":["Предмет","Сл."],"widths":[84,16],"rows":12,"id":"back/Инвентарь"}],[{"t":"table","title":"Инвентарь","head":["Предмет","Сл."],"widths":[84,16],"rows":7,"after_fields":[{"label":"Слоты","w":2,"of":true,"id":"back/Инвентарь/Слоты"}],"id":"back/Инвентарь~2"},{"t":"dice","title":"Ресурсные кубы","ranks":[{"name":"d6","id":"back/Ресурсные кубы/d6"},{"name":"d8","id":"back/Ресурсные кубы/d8"},{"name":"d10","id":"back/Ресурсные кубы/d10"},{"name":"d12","id":"back/Ресурсные кубы/d12"},{"name":"d20","id":"back/Ресурсные кубы/d20"}]}]]},{"t":"row","cols":[[{"t":"notes","title":"Состояния","lines":4,"id":"back/Состояния"},{"t":"table","title":"Расходники","head":["Предмет","Куб"],"widths":[72,28],"rows":4,"id":"back/Расходники"}],[{"t":"pips","title":"Облучение","style":"levels","levels":[{"n":"1","text":"крит-провал 3–4"},{"n":"2","text":"3–5, атака −1"},{"n":"3","text":"3–6, атака −1"},{"n":"4","text":"3–7, атака −2"},{"n":"5","text":"3–8, атака −2"}],"note":"Пятый уровень — потолок: дальше тяжёлая лучевая болезнь.","id":"back/Облучение"},{"t":"table","title":"Болезни и зависимости","head":["Что","Дней"],"widths":[76,24],"rows":3,"id":"back/Болезни и зависимости"}]]},{"t":"table","title":"Травмы","head":["Травма","Чему мешает","Дней","Сложность","Умрёт через"],"widths":[22,40,9,13,16],"rows":4,"id":"back/Травмы"},{"t":"row","cols":[[{"t":"table","title":"Изученные рецепты","head":["Рецепт","Навык"],"widths":[70,30],"rows":4,"id":"back/Изученные рецепты"}],[{"t":"table","title":"Ингредиенты","head":["Ингредиент","Сколько"],"widths":[70,30],"rows":4,"id":"back/Ингредиенты"}]]}]}],"name_field":"front/fields/Персонаж"}</script>
+<script type="module">
+/* Лист персонажа для Owlbear Rodeo.
+   Что на листе — в book/sheet.json, оттуда же печатный лист; сюда схема попадает
+   готовой (со сгенерированными id полей) в теге <script id="sheet-schema">.
+   Этот файл только разворачивает схему в поля ввода и хранит значения. */
+
+import OBR from "./obr-sdk.js";
+
+const schema = JSON.parse(document.getElementById("sheet-schema").textContent);
+
+/** Ключ метаданных комнаты: у каждого игрока свой, чтобы правки не затирали друг друга. */
+const KEY = "rodeo.fallout.charsheet/";
+const LOCAL_KEY = "fallout.charsheet";
+/** У комнаты 16 КБ метаданных на все расширения сразу — предупреждаем заранее. */
+const SOFT_LIMIT = 12 * 1024;
+
+let sheets = {};          // { id владельца: {values, tables, updated} }
+let ownerId = "local";    // чей лист правим
+let viewedId = "local";   // чей лист показан: Смотритель может смотреть чужой
+let players = [];
+let role = "PLAYER";
+let inOBR = false;
+let lastWritten = "";
+/** Запасная копия в браузере: у каждой комнаты своя, чтобы лист из прошлой игры не всплывал в новой. */
+let localKey = LOCAL_KEY;
+
+// ------------------------------------------------------------------ мелочи
+
+function h(tag, attrs, kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === undefined || v === false) continue;
+    if (k === "text") el.textContent = v;
+    else if (k in el && k !== "list") el[k] = v;
+    else el.setAttribute(k, v);
+  }
+  for (const kid of kids || []) el.append(kid);
+  return el;
+}
+
+const num = (v) => (v === "" || v === null || v === undefined ? null : Number(v));
+
+// ------------------------------------------------------------------ состояние
+
+function sheet(id) {
+  const key = id || viewedId;
+  if (!sheets[key]) sheets[key] = { values: {}, tables: {}, updated: 0 };
+  return sheets[key];
+}
+
+const readOnly = () => viewedId !== ownerId;
+
+const value = (id) => {
+  const v = sheet().values[id];
+  return v === undefined || v === null ? "" : v;
+};
+
+function setValue(id, v) {
+  const s = sheet(ownerId);
+  if (v === "" || v === 0 || v === null) delete s.values[id];
+  else s.values[id] = v;
+  touch();
+}
+
+function rows(block) {
+  const s = sheet();
+  if (!s.tables[block.id]) s.tables[block.id] = [];
+  const list = s.tables[block.id];
+  while (list.length < block.rows) list.push(new Array(block.head.length).fill(""));
+  return list;
+}
+
+function touch() {
+  sheet(ownerId).updated = Date.now();
+  clearTimeout(touch.timer);
+  touch.timer = setTimeout(save, 400);
+}
+
+/** Пустое не храним: и в комнате тесно, и чужие листы читать легче. */
+function pack() {
+  const out = {};
+  for (const [id, s] of Object.entries(sheets)) {
+    const values = {};
+    for (const [k, v] of Object.entries(s.values)) if (v !== "" && v !== 0 && v !== null) values[k] = v;
+    const tables = {};
+    for (const [k, list] of Object.entries(s.tables)) {
+      const kept = list.filter((row) => row.some((cell) => cell !== "" && cell !== null));
+      if (kept.length) tables[k] = kept;
+    }
+    if (Object.keys(values).length || Object.keys(tables).length) {
+      out[id] = { values, tables, updated: s.updated || 0 };
+    }
+  }
+  return out;
+}
+
+async function save() {
+  const packed = pack();
+  try {
+    localStorage.setItem(localKey, JSON.stringify(packed[ownerId] || {}));
+  } catch (err) {
+    // приватный режим или отключённое хранилище — лист живёт в комнате
+  }
+  if (!inOBR) return;
+  const mine = packed[ownerId];
+  lastWritten = JSON.stringify(mine || null);
+  try {
+    await OBR.room.setMetadata({ [KEY + ownerId]: mine });
+    warnAboutSize();
+  } catch (err) {
+    showWarning("Не удалось сохранить лист в комнату: " + err.message);
+  }
+}
+
+function readRoom(metadata) {
+  let changed = false;
+  for (const [key, data] of Object.entries(metadata)) {
+    if (!key.startsWith(KEY)) continue;
+    const id = key.slice(KEY.length);
+    if (id === ownerId && JSON.stringify(data || null) === lastWritten) continue;
+    if (!data) {
+      delete sheets[id];
+    } else {
+      sheets[id] = { values: data.values || {}, tables: data.tables || {}, updated: data.updated || 0 };
+    }
+    changed = true;
+  }
+  return changed;
+}
+
+function roomBytes() {
+  let total = 0;
+  for (const [id, data] of Object.entries(pack())) total += (KEY + id).length + JSON.stringify(data).length;
+  return total;
+}
+
+function warnAboutSize() {
+  const bytes = roomBytes();
+  showWarning(
+    bytes > SOFT_LIMIT
+      ? `Листы занимают ${Math.round(bytes / 1024)} КБ из 16 КБ памяти комнаты. Выгрузите лишние листы в файл и очистите их.`
+      : ""
+  );
+}
+
+function showWarning(text) {
+  const box = document.getElementById("warning");
+  box.textContent = text;
+  box.hidden = !text;
+}
+
+// ------------------------------------------------------------------ поля
+
+function textInput(id, cls) {
+  const el = h("input", { class: cls || "v", value: value(id), disabled: readOnly() });
+  el.addEventListener("input", () => setValue(id, el.value));
+  return el;
+}
+
+function numInput(id, onChange) {
+  const el = h("input", { class: "v num", inputmode: "numeric", value: value(id), disabled: readOnly() });
+  el.addEventListener("input", () => {
+    setValue(id, el.value);
+    if (onChange) onChange();
+  });
+  return el;
+}
+
+function pipRow(id, count) {
+  const box = h("span", { class: "pips" });
+  const draw = () => {
+    const on = Number(value(id)) || 0;
+    [...box.children].forEach((pip, i) => pip.setAttribute("aria-pressed", String(i < on)));
+  };
+  for (let i = 0; i < count; i++) {
+    const pip = h("button", { class: "pip", type: "button", disabled: readOnly(), title: String(i + 1) });
+    pip.addEventListener("click", () => {
+      const on = Number(value(id)) || 0;
+      setValue(id, on === i + 1 ? 0 : i + 1); // повторный щелчок по последнему кружку гасит его
+      draw();
+    });
+    box.append(pip);
+  }
+  draw();
+  return box;
+}
+
+function labelled(text, node) {
+  return h("div", { class: "field" }, [h("span", { class: "lab", text }), node]);
+}
+
+// ------------------------------------------------------------------ строки таблиц
+
+/** Столько колонок уже не помещается в ряд — строка станет карточкой. */
+const CARD_COLS = 5;
+/** Колонка шире этого (в процентах печатного листа) занимает в карточке всю строку. */
+const CARD_FULL = 20;
+
+function cellInput(row, index) {
+  const input = h("input", { value: row[index] || "", disabled: readOnly() });
+  input.addEventListener("input", () => {
+    row[index] = input.value;
+    touch();
+  });
+  return input;
+}
+
+function removeButton(remove) {
+  const cell = h("td", { class: "del" });
+  if (!remove) return cell;
+  const button = h("button", { type: "button", text: "×", title: "убрать строку" });
+  button.addEventListener("click", remove);
+  cell.append(button);
+  return cell;
+}
+
+function tableRow(b, row, remove) {
+  const tr = h("tr");
+  for (let c = 0; c < b.head.length; c++) tr.append(h("td", {}, [cellInput(row, c)]));
+  tr.append(removeButton(remove));
+  return tr;
+}
+
+function cardRow(b, row, remove) {
+  const card = h("div", { class: "card" });
+  b.head.forEach((title, c) => {
+    const full = (b.widths && b.widths[c] >= CARD_FULL) || c === 0;
+    card.append(
+      h("div", { class: full ? "field full" : "field" }, [h("span", { class: "lab", text: title }), cellInput(row, c)])
+    );
+  });
+  if (remove) {
+    const button = h("button", { class: "del", type: "button", text: "×", title: "убрать строку" });
+    button.addEventListener("click", remove);
+    card.append(button);
+  }
+  return card;
+}
+
+function extraRow(b, extra, cards) {
+  const fields = [];
+  for (let c = 1; c < b.head.length; c++) {
+    fields.push(textInput(c === 1 ? extra.id : `${extra.id}/${c}`, ""));
+  }
+  if (!cards) {
+    const tr = h("tr", { class: "pre" }, [h("td", { class: "nm", text: extra.label })]);
+    for (const field of fields) tr.append(h("td", {}, [field]));
+    tr.append(h("td", { class: "del" }));
+    return tr;
+  }
+  return h("div", { class: "card" }, [
+    h("div", { class: "field full" }, [h("span", { class: "lab", text: extra.label }), fields[0]]),
+    ...fields.slice(1),
+  ]);
+}
+
+// ------------------------------------------------------------------ блоки
+
+const BLOCKS = {
+  row(b) {
+    return h("div", { class: "row" }, b.cols.flatMap((col) => col.map(renderBlock)));
+  },
+
+  fields(b) {
+    return h(
+      "div",
+      { class: "fields" },
+      b.items.map((item) => {
+        const box = h("div", { class: "field" });
+        if (item.label) box.append(h("span", { class: "lab", text: item.label }));
+        if (item.check) {
+          const check = h("input", { type: "checkbox", checked: value(item.id) === 1, disabled: readOnly() });
+          check.addEventListener("change", () => setValue(item.id, check.checked ? 1 : 0));
+          box.append(check);
+        } else if (item.of) {
+          box.append(numInput(item.id), h("span", { class: "of", text: "из" }), numInput(item.id + "/max"));
+        } else {
+          box.append(textInput(item.id));
+        }
+        return box;
+      })
+    );
+  },
+
+  boxes(b) {
+    const box = h("div", { class: "stats" });
+    for (const item of b.items) {
+      const cells = [numInput(item.id)];
+      if (item.of) cells.push(h("span", { class: "of", text: "из" }), numInput(item.id + "/max"));
+      box.append(h("div", { class: "stat" }, [h("span", { class: "lab", text: item.label }), ...cells]));
+    }
+    for (const track of b.tracks || []) {
+      const row = h("div", { class: "track" }, [
+        h("span", { class: "lab", text: track.label }),
+        pipRow(track.id, track.pips),
+      ]);
+      if (track.note) row.append(h("span", { class: "hint", text: track.note }));
+      box.append(row);
+    }
+    if (b.after) return h("div", {}, [box, BLOCKS.fields({ items: b.after })]);
+    return box;
+  },
+
+  skills(b) {
+    const head = h("tr", {}, [h("th", {}), ...b.cols.map((c) => h("th", { text: c }))]);
+    const body = h("tbody");
+    const sums = [];
+    for (const group of b.groups) {
+      const groupRow = h("tr", { class: "grp" }, [h("td", { class: "nm", text: group.attr })]);
+      for (let n = 0; n < b.cols.length; n++) {
+        const cell = h("td", { class: "c" });
+        if (n === b.attr_col) cell.append(numInput(group.id, () => sums.forEach((f) => f())));
+        groupRow.append(cell);
+      }
+      body.append(groupRow);
+      for (const skill of group.items) {
+        const row = h("tr", {}, [h("td", { class: "nm", text: skill.name })]);
+        let sumCell = null;
+        for (let n = 0; n < b.cols.length; n++) {
+          const cell = h("td", { class: "c" });
+          if (n === b.attr_col) {
+            /* характеристика написана в строке группы, повторять её незачем */
+          } else if (n === b.sum_col) {
+            sumCell = h("span", { class: "sum" });
+            cell.append(sumCell);
+          } else {
+            cell.append(numInput(n === 0 ? skill.id : `${skill.id}/${n}`, () => sums.forEach((f) => f())));
+          }
+          row.append(cell);
+        }
+        if (sumCell) {
+          const draw = () => {
+            const points = num(value(skill.id));
+            const attr = num(value(group.id));
+            sumCell.textContent = points === null && attr === null ? "" : String((points || 0) + (attr || 0));
+          };
+          sums.push(draw);
+          draw();
+        }
+        body.append(row);
+      }
+    }
+    return h("table", { class: "t skills" }, [h("thead", {}, [head]), body]);
+  },
+
+  pips(b) {
+    if (b.style === "levels") {
+      const box = h("div", { class: "levels" });
+      const draw = () => {
+        const on = Number(value(b.id)) || 0;
+        [...box.children].forEach((row, i) => row.firstChild.setAttribute("aria-pressed", String(i < on)));
+      };
+      b.levels.forEach((level, i) => {
+        const pip = h("button", { class: "pip", type: "button", disabled: readOnly() });
+        pip.addEventListener("click", () => {
+          const on = Number(value(b.id)) || 0;
+          setValue(b.id, on === i + 1 ? 0 : i + 1);
+          draw();
+        });
+        box.append(
+          h("div", { class: "lvl" }, [
+            pip,
+            h("span", { class: "n", text: level.n }),
+            h("span", { class: "txt", text: level.text }),
+          ])
+        );
+      });
+      draw();
+      return box;
+    }
+    return h(
+      "div",
+      { class: "piplist" },
+      b.items.map((item) =>
+        h("div", { class: "piprow" }, [h("span", { class: "nm", text: item.name }), pipRow(item.id, b.pips)])
+      )
+    );
+  },
+
+  table(b) {
+    const list = rows(b);
+    // Восемь колонок в поповер не влезают: широкую строку разворачиваем в карточку
+    const cards = b.head.length >= CARD_COLS;
+    const body = cards ? h("div", { class: "cards" }) : h("tbody");
+
+    const drawRows = () => {
+      body.textContent = "";
+      list.forEach((row, i) => {
+        const remove =
+          readOnly() || list.length <= b.rows
+            ? null
+            : () => {
+                list.splice(i, 1);
+                touch();
+                drawRows();
+              };
+        body.append(cards ? cardRow(b, row, remove) : tableRow(b, row, remove));
+      });
+      for (const extra of b.extra_rows || []) body.append(extraRow(b, extra, cards));
+    };
+    drawRows();
+
+    const wrap = h("div", {});
+    if (cards) {
+      wrap.append(body);
+    } else {
+      const head = h("tr", {}, [...b.head.map((t) => h("th", { text: t })), h("th")]);
+      wrap.append(h("table", { class: "t" }, [h("thead", {}, [head]), body]));
+    }
+    if (!readOnly()) {
+      const add = h("button", { class: "add", type: "button", text: "+ строка" });
+      add.addEventListener("click", () => {
+        list.push(new Array(b.head.length).fill(""));
+        touch();
+        drawRows();
+      });
+      wrap.append(add);
+    }
+    if (b.after_fields) wrap.append(BLOCKS.fields({ items: b.after_fields }));
+    return wrap;
+  },
+
+  dice(b) {
+    const box = h(
+      "div",
+      { class: "dice" },
+      b.ranks.map((rank) =>
+        h("div", { class: "die" }, [h("span", { class: "rank", text: rank.name }), numInput(rank.id)])
+      )
+    );
+    if (b.extra) return h("div", {}, [box, BLOCKS.fields({ items: b.extra })]);
+    return box;
+  },
+
+  notes(b) {
+    const area = h("textarea", { class: "notes", value: value(b.id), disabled: readOnly() });
+    area.addEventListener("input", () => setValue(b.id, area.value));
+    return area;
+  },
+};
+
+function renderBlock(b) {
+  const render = BLOCKS[b.t];
+  if (!render) throw new Error("неизвестный блок: " + b.t);
+  if (b.t === "row") return render(b);
+  const section = h("section", { class: "blk" });
+  if (b.title) section.append(h("h3", { class: "bh", text: b.title }));
+  if (b.note) section.append(h("p", { class: "bnote", text: b.note }));
+  section.append(render(b));
+  return section;
+}
+
+// ------------------------------------------------------------------ страница
+
+let activePage = 0;
+
+function render() {
+  const tabs = document.getElementById("tabs");
+  const pages = document.getElementById("pages");
+  tabs.textContent = "";
+  pages.textContent = "";
+  schema.pages.forEach((page, i) => {
+    const tab = h("button", { type: "button", text: page.title, "aria-selected": String(i === activePage) });
+    tab.addEventListener("click", () => {
+      activePage = i;
+      render();
+    });
+    tabs.append(tab);
+    pages.append(h("section", { class: "page", hidden: i !== activePage }, page.blocks.map(renderBlock)));
+  });
+
+  const name = document.getElementById("name");
+  name.value = value(schema.name_field);
+  name.disabled = readOnly();
+  name.placeholder = schema.title;
+  renderPicker();
+}
+
+function sheetTitle(id) {
+  const s = sheets[id];
+  const written = s && s.values[schema.name_field];
+  if (written) return written;
+  const player = players.find((p) => p.id === id);
+  return player ? player.name : "лист " + id.slice(0, 4);
+}
+
+function renderPicker() {
+  const picker = document.getElementById("picker");
+  const ids = [...new Set([ownerId, ...Object.keys(sheets)])];
+  picker.hidden = role !== "GM" || ids.length < 2;
+  if (picker.hidden) return;
+  picker.textContent = "";
+  for (const id of ids) {
+    picker.append(
+      h("option", { value: id, text: id === ownerId ? "свой лист" : sheetTitle(id), selected: id === viewedId })
+    );
+  }
+}
+
+// ------------------------------------------------------------------ обмен
+
+function setupDialog() {
+  const dialog = document.getElementById("exchange");
+  const area = document.getElementById("json");
+  const clear = document.getElementById("clear");
+
+  document.getElementById("share").addEventListener("click", () => {
+    area.value = JSON.stringify(pack()[viewedId] || { values: {}, tables: {} }, null, 1);
+    clear.textContent = "Очистить лист";
+    const size = document.getElementById("size");
+    size.hidden = !inOBR;
+    if (inOBR) size.textContent = `в комнате занято ${Math.round(roomBytes() / 1024)} КБ из 16 КБ`;
+    dialog.showModal();
+    area.select();
+  });
+
+  document.getElementById("copy").addEventListener("click", () => {
+    area.select();
+    if (navigator.clipboard) navigator.clipboard.writeText(area.value).catch(() => {});
+  });
+
+  document.getElementById("paste").addEventListener("click", () => {
+    let data;
+    try {
+      data = JSON.parse(area.value);
+    } catch (err) {
+      showWarning("Не разобрать JSON: " + err.message);
+      return;
+    }
+    sheets[ownerId] = { values: data.values || {}, tables: data.tables || {}, updated: Date.now() };
+    viewedId = ownerId;
+    touch();
+    render();
+    dialog.close();
+  });
+
+  clear.addEventListener("click", () => {
+    if (clear.textContent !== "Точно очистить?") {
+      clear.textContent = "Точно очистить?"; // подтверждение вместо confirm(): в чужом фрейме его не покажут
+      return;
+    }
+    sheets[ownerId] = { values: {}, tables: {}, updated: Date.now() };
+    viewedId = ownerId;
+    touch();
+    render();
+    dialog.close();
+  });
+
+  document.getElementById("close").addEventListener("click", () => dialog.close());
+}
+
+// ------------------------------------------------------------------ запуск
+
+function setupChrome() {
+  const name = document.getElementById("name");
+  name.addEventListener("input", () => {
+    setValue(schema.name_field, name.value);
+    renderPicker();
+  });
+  document.getElementById("picker").addEventListener("change", (event) => {
+    viewedId = event.target.value;
+    render();
+  });
+  setupDialog();
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme && theme.mode === "LIGHT" ? "light" : "dark";
+}
+
+function loadLocal() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(localKey) || "null");
+    if (saved) sheets[ownerId] = { values: saved.values || {}, tables: saved.tables || {}, updated: saved.updated || 0 };
+  } catch (err) {
+    // испорченная запись не должна мешать открыть пустой лист
+  }
+}
+
+async function start() {
+  setupChrome();
+  if (!OBR.isAvailable) {
+    document.getElementById("standalone").hidden = false;
+    loadLocal();
+    render();
+    return;
+  }
+  inOBR = true;
+  OBR.onReady(async () => {
+    localKey = `${LOCAL_KEY}:${OBR.room.id}`;
+    ownerId = await OBR.player.getId();
+    viewedId = ownerId;
+    role = await OBR.player.getRole();
+    applyTheme(await OBR.theme.getTheme());
+    OBR.theme.onChange(applyTheme);
+
+    players = await OBR.party.getPlayers();
+    OBR.party.onChange((list) => {
+      players = list;
+      renderPicker();
+    });
+
+    readRoom(await OBR.room.getMetadata());
+    if (!sheets[ownerId]) {
+      loadLocal(); // первый заход в комнату: подхватываем то, что лежало в браузере
+      if (sheets[ownerId]) save();
+    }
+    OBR.room.onMetadataChange((metadata) => {
+      const changed = readRoom(metadata);
+      // свой лист не перерисовываем: правки прилетают из этих же полей и собьют курсор
+      if (changed && viewedId !== ownerId) render();
+      else if (changed) renderPicker();
+    });
+
+    render();
+    warnAboutSize();
+  });
+}
+
+start();
+</script>
+</body>
+</html>
