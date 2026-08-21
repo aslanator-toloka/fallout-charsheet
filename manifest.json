@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "manifest_version": 1,
   "description": "Лист персонажа настольной конверсии Fallout: заполняется в комнате и хранится в ней",
-  "icon": "icon.svg",
+  "icon": "https://aslanator-toloka.github.io/fallout-charsheet/icon.svg",
   "action": {
     "title": "Лист персонажа",
-    "icon": "icon.svg",
-    "popover": "index.html",
+    "icon": "https://aslanator-toloka.github.io/fallout-charsheet/icon.svg",
+    "popover": "https://aslanator-toloka.github.io/fallout-charsheet/index.html",
     "height": 720,
     "width": 520
   }
