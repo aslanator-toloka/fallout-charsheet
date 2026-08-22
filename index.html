@@ -372,14 +372,27 @@ table.t td {
   border-bottom: 1px solid var(--line);
 }
 
-table.t td input {
+table.t td input,
+table.t td textarea,
+.card .field textarea {
   width: 100%;
   background: none;
   border: none;
   padding: 3px 3px;
 }
 
-table.t td input:focus {
+/* Растущее поле: высоту задаёт скрипт по содержимому, поэтому ни прокрутки,
+   ни ручного угла тут быть не должно. */
+textarea.grow {
+  resize: none;
+  overflow: hidden;
+  line-height: 1.35;
+  min-height: 0;
+}
+
+table.t td input:focus,
+table.t td textarea:focus,
+.card .field textarea:focus {
   outline: none;
   background: color-mix(in srgb, var(--accent) 14%, var(--panel));
 }
@@ -578,7 +591,7 @@ textarea.notes {
 .portrait-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -814,9 +827,14 @@ function showWarning(text) {
 
 // ------------------------------------------------------------------ поля
 
-function textInput(id, cls) {
-  const el = h("input", { class: cls || "v", value: value(id), disabled: readOnly() });
-  el.addEventListener("input", () => setValue(id, el.value));
+function textInput(id, cls, wide) {
+  const el = wide
+    ? h("textarea", { class: "grow " + (cls || ""), rows: 1, value: value(id), disabled: readOnly() })
+    : h("input", { class: cls || "v", value: value(id), disabled: readOnly() });
+  el.addEventListener("input", () => {
+    setValue(id, el.value);
+    if (wide) grow(el);
+  });
   return el;
 }
 
@@ -859,10 +877,28 @@ const CARD_COLS = 5;
 /** Колонка шире этого (в процентах печатного листа) занимает в карточке всю строку. */
 const CARD_FULL = 20;
 
-function cellInput(row, index) {
-  const input = h("input", { value: row[index] || "", disabled: readOnly() });
+/** Колонка шире этого (в процентах печатного листа) держит текст, а не число. */
+const WIDE_COL = 40;
+
+const isWide = (b, index) => Boolean(b.widths && b.widths[index] >= WIDE_COL);
+
+/** Высота по содержимому: описание способности в одну строку не помещается. */
+function grow(field) {
+  field.style.height = "auto";
+  field.style.height = field.scrollHeight + "px";
+}
+
+function growAll() {
+  for (const field of document.querySelectorAll("textarea.grow")) grow(field);
+}
+
+function cellInput(row, index, wide) {
+  const input = wide
+    ? h("textarea", { class: "grow", rows: 1, value: row[index] || "", disabled: readOnly() })
+    : h("input", { value: row[index] || "", disabled: readOnly() });
   input.addEventListener("input", () => {
     row[index] = input.value;
+    if (wide) grow(input);
     touch();
   });
   return input;
@@ -879,7 +915,7 @@ function removeButton(remove) {
 
 function tableRow(b, row, remove) {
   const tr = h("tr");
-  for (let c = 0; c < b.head.length; c++) tr.append(h("td", {}, [cellInput(row, c)]));
+  for (let c = 0; c < b.head.length; c++) tr.append(h("td", {}, [cellInput(row, c, isWide(b, c))]));
   tr.append(removeButton(remove));
   return tr;
 }
@@ -889,7 +925,10 @@ function cardRow(b, row, remove) {
   b.head.forEach((title, c) => {
     const full = (b.widths && b.widths[c] >= CARD_FULL) || c === 0;
     card.append(
-      h("div", { class: full ? "field full" : "field" }, [h("span", { class: "lab", text: title }), cellInput(row, c)])
+      h("div", { class: full ? "field full" : "field" }, [
+        h("span", { class: "lab", text: title }),
+        cellInput(row, c, isWide(b, c)),
+      ])
     );
   });
   if (remove) {
@@ -903,7 +942,7 @@ function cardRow(b, row, remove) {
 function extraRow(b, extra, cards) {
   const fields = [];
   for (let c = 1; c < b.head.length; c++) {
-    fields.push(textInput(c === 1 ? extra.id : `${extra.id}/${c}`, ""));
+    fields.push(textInput(c === 1 ? extra.id : `${extra.id}/${c}`, "", isWide(b, c)));
   }
   if (!cards) {
     const tr = h("tr", { class: "pre" }, [h("td", { class: "nm", text: extra.label })]);
@@ -1068,7 +1107,11 @@ const BLOCKS = {
       wrap.append(body);
     } else {
       const head = h("tr", {}, [...b.head.map((t) => h("th", { text: t })), h("th")]);
-      wrap.append(h("table", { class: "t" }, [h("thead", {}, [head]), body]));
+      // Ширины берём с печатного листа: иначе колонки делятся поровну и описание жмётся.
+      const cols = h("colgroup", {}, (b.widths || b.head.map(() => null)).map((w) =>
+        h("col", w ? { style: `width:${w}%` } : {})
+      ));
+      wrap.append(h("table", { class: "t" }, [cols, h("thead", {}, [head]), body]));
     }
     if (!readOnly()) {
       const add = h("button", { class: "add", type: "button", text: "+ строка" });
@@ -1159,6 +1202,8 @@ function render() {
     tabs.append(tab);
     pages.append(h("section", { class: "page", hidden: i !== activePage }, page.blocks.map(renderBlock)));
   });
+
+  growAll(); // высота считается только после вставки в документ
 
   const name = document.getElementById("name");
   name.value = value(schema.name_field);
