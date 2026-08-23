@@ -647,274 +647,6 @@ dialog textarea {
   color: #e58b7c;
   font-size: 11px;
 }
-
-/* Круговые микшеры, перенесённые из land_of_eem и подогнанные под поповер OBR. */
-
-.music-page {
-  align-items: center;
-  overflow-x: hidden;
-}
-
-.music-status {
-  width: 100%;
-  margin: 0;
-  padding: 7px 9px;
-  color: var(--dim);
-  border-left: 3px solid var(--accent);
-  background: var(--panel);
-  font-size: 11px;
-}
-
-.music-page__mixers {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  width: 100%;
-  padding: 4px 0 20px;
-}
-
-.mixer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.mixer__title {
-  margin: 0;
-  color: var(--accent);
-  font: 700 13px/1 var(--heading);
-  text-transform: uppercase;
-  letter-spacing: .09em;
-}
-
-.mixer__container {
-  position: relative;
-  flex: none;
-}
-
-.mixer__volume-ring {
-  position: absolute;
-  left: 58px;
-  top: 58px;
-  width: 224px;
-  height: 224px;
-  padding: 7px;
-  border-radius: 50%;
-  background:
-    conic-gradient(var(--ring-color) calc(var(--volume) * 1turn), var(--line) 0) border-box;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  opacity: .8;
-  pointer-events: none;
-}
-
-.mixer__category {
-  position: absolute;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 2px solid var(--line);
-  border-radius: 50%;
-  background: var(--panel);
-  color: var(--fg);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .28);
-  cursor: pointer;
-  font-size: 18px;
-  line-height: 1;
-  touch-action: manipulation;
-  user-select: none;
-  transition: transform .15s ease, border-color .15s ease, background .15s ease;
-}
-
-.mixer__category:hover:not(:disabled) {
-  z-index: 3;
-  border-color: var(--cat-color);
-  transform: scale(1.14);
-}
-
-.mixer__category.is-active {
-  border-color: var(--cat-color);
-  background: var(--cat-color);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--cat-color) 65%, transparent);
-  animation: music-pulse 2s ease-in-out infinite;
-}
-
-.mixer__category.is-empty {
-  opacity: .26;
-}
-
-.mixer__category:disabled {
-  cursor: default;
-}
-
-@keyframes music-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.08); }
-}
-
-.mixer__center {
-  position: absolute;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 108px;
-  height: 108px;
-  padding: 8px;
-  overflow: hidden;
-  border: 2px solid var(--line);
-  border-radius: 50%;
-  background: var(--panel);
-  text-align: center;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .3);
-}
-
-.mixer__idle-label,
-.mixer__category-label {
-  color: var(--dim);
-  font: 700 9px/1.15 var(--heading);
-  text-transform: uppercase;
-  letter-spacing: .06em;
-}
-
-.mixer__track-name {
-  display: -webkit-box;
-  max-width: 92px;
-  max-height: 31px;
-  overflow: hidden;
-  color: var(--fg);
-  font-size: 10px;
-  line-height: 1.15;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.mixer__controls {
-  display: flex;
-  gap: 3px;
-  margin-top: 4px;
-}
-
-.mixer__ctrl {
-  width: 23px;
-  height: 21px;
-  padding: 0;
-  border: 1px solid var(--line);
-  background: var(--field);
-  color: var(--accent);
-  cursor: pointer;
-  font-size: 9px;
-}
-
-.mixer__ctrl:hover {
-  border-color: var(--accent);
-}
-
-.mixer__volume-control {
-  position: absolute;
-  left: 84px;
-  top: 350px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 172px;
-}
-
-.mixer__volume {
-  flex: 1;
-  min-width: 0;
-  accent-color: var(--accent);
-}
-
-.mixer__volume-label {
-  width: 32px;
-  color: var(--dim);
-  font-size: 10px;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
-.mixer__playlist-backdrop {
-  position: absolute;
-  z-index: 8;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: rgba(0, 0, 0, .42);
-  cursor: default;
-}
-
-.mixer__playlist {
-  position: absolute;
-  z-index: 9;
-  left: 40px;
-  top: 54px;
-  display: flex;
-  flex-direction: column;
-  width: 260px;
-  max-height: 250px;
-  overflow: hidden;
-  border: 2px solid var(--cat-color);
-  background: var(--panel);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, .55);
-}
-
-.mixer__playlist-header {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 9px;
-  background: var(--cat-color);
-  color: white;
-}
-
-.mixer__playlist-title {
-  flex: 1;
-  font: 700 11px/1 var(--heading);
-  text-transform: uppercase;
-}
-
-.mixer__playlist-close {
-  padding: 0 3px;
-  border: 0;
-  background: none;
-  color: white;
-  cursor: pointer;
-  font-size: 18px;
-}
-
-.mixer__playlist-list {
-  display: flex;
-  flex-direction: column;
-  padding: 3px;
-  overflow-y: auto;
-}
-
-.mixer__playlist-item {
-  width: 100%;
-  padding: 6px 7px;
-  overflow: hidden;
-  border: 0;
-  background: transparent;
-  color: var(--fg);
-  cursor: pointer;
-  font-size: 11px;
-  text-align: left;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.mixer__playlist-item:hover,
-.mixer__playlist-item--current {
-  background: color-mix(in srgb, var(--cat-color) 24%, transparent);
-}
 </style>
 </head>
 <body>
@@ -949,7 +681,6 @@ dialog textarea {
    Этот файл только разворачивает схему в поля ввода и хранит значения. */
 
 import OBR from "./obr-sdk.js";
-import { initMusic, renderMusicPage } from "./music-controller.js";
 
 const schema = JSON.parse(document.getElementById("sheet-schema").textContent);
 
@@ -1471,21 +1202,6 @@ function render() {
     tabs.append(tab);
     pages.append(h("section", { class: "page", hidden: i !== activePage }, page.blocks.map(renderBlock)));
   });
-  const musicIndex = schema.pages.length;
-  const musicTab = h("button", {
-    type: "button",
-    text: "Музыка",
-    "aria-selected": String(musicIndex === activePage),
-  });
-  musicTab.addEventListener("click", () => {
-    activePage = musicIndex;
-    render();
-  });
-  tabs.append(musicTab);
-  const musicPage = renderMusicPage();
-  musicPage.hidden = musicIndex !== activePage;
-  pages.append(musicPage);
-
   growAll(); // высота считается только после вставки в документ
 
   const name = document.getElementById("name");
@@ -1598,13 +1314,9 @@ function loadLocal() {
 
 async function start() {
   setupChrome();
-  const rerenderMusic = () => {
-    if (activePage === schema.pages.length) render();
-  };
   if (!OBR.isAvailable) {
     document.getElementById("standalone").hidden = false;
     loadLocal();
-    await initMusic({ isGM: true, inOBR: false, onChange: rerenderMusic });
     render();
     return;
   }
@@ -1614,7 +1326,6 @@ async function start() {
     ownerId = await OBR.player.getId();
     viewedId = ownerId;
     role = await OBR.player.getRole();
-    await initMusic({ isGM: role === "GM", inOBR: true, onChange: rerenderMusic });
     applyTheme(await OBR.theme.getTheme());
     OBR.theme.onChange(applyTheme);
 

@@ -1,4 +1,5 @@
 import OBR from "./obr-sdk.js";
+import { openLocalMusicBus } from "./music-local-bus.js";
 import {
   MUSIC_CHANNEL,
   MUSIC_LIBRARY_URL,
@@ -18,6 +19,7 @@ let library = { music: [], ambience: [] };
 let state = emptyMusicState();
 let isGM = false;
 let autoplayWarningShown = false;
+let localBus = null;
 
 function trackFor(kind, entry) {
   const category = categoryById(library, kind, entry?.categoryId);
@@ -121,6 +123,7 @@ OBR.onReady(async () => {
     ]);
     const metadata = await OBR.room.getMetadata();
     applyState(metadata[MUSIC_STATE_KEY]);
+    localBus = openLocalMusicBus(OBR.room.id, applyState);
     OBR.broadcast.onMessage(MUSIC_CHANNEL, (event) => applyState(event.data));
     OBR.room.onMetadataChange((next) => applyState(next[MUSIC_STATE_KEY]));
   } catch (error) {

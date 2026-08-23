@@ -1,4 +1,5 @@
 import OBR from "./obr-sdk.js";
+import { openLocalMusicBus, publishLocalMusicState } from "./music-local-bus.js";
 import {
   MUSIC_CHANNEL,
   MUSIC_STATE_KEY,
@@ -17,6 +18,7 @@ let inOBR = false;
 let ready = false;
 let loadError = "";
 let onChange = () => {};
+let localBus = null;
 
 function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
@@ -44,6 +46,7 @@ async function publish(next) {
   next.revision = nextRevision(state);
   state = normalizeMusicState(next);
   onChange();
+  publishLocalMusicState(localBus, state);
   await Promise.all([
     OBR.room.setMetadata({ [MUSIC_STATE_KEY]: state }),
     OBR.broadcast.sendMessage(MUSIC_CHANNEL, state, { destination: "ALL" }),
@@ -223,6 +226,8 @@ export async function initMusic(options) {
     loadError = error.message;
   }
   if (inOBR) {
+    localBus?.close();
+    localBus = openLocalMusicBus(OBR.room.id, () => {});
     const metadata = await OBR.room.getMetadata();
     state = normalizeMusicState(metadata[MUSIC_STATE_KEY]);
     OBR.room.onMetadataChange((next) => {

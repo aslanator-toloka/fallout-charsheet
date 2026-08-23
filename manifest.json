@@ -1,18 +1,11 @@
 {
-  "name": "Fallout Classic: лист и музыка",
-  "version": "1.1.0",
+  "name": "Fallout Classic: лист персонажа",
+  "version": "1.1.1",
   "manifest_version": 1,
-  "description": "Лист персонажа и синхронная музыка для всей комнаты",
+  "description": "Лист персонажа настольной конверсии Fallout: заполняется в комнате и хранится в ней",
   "icon": "https://aslanator-toloka.github.io/fallout-charsheet/icon.svg",
-  "background_url": "https://aslanator-toloka.github.io/fallout-charsheet/background.html",
-  "permissions": [
-    {
-      "name": "autoplay",
-      "reason": "Проигрывать выбранную Смотрителем музыку всем участникам комнаты"
-    }
-  ],
   "action": {
-    "title": "Лист и музыка",
+    "title": "Лист персонажа",
     "icon": "https://aslanator-toloka.github.io/fallout-charsheet/icon.svg",
     "popover": "https://aslanator-toloka.github.io/fallout-charsheet/index.html",
     "height": 720,

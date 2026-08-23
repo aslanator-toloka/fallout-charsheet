@@ -1,6 +1,6 @@
 export const MUSIC_CHANNEL = "rodeo.fallout.music/control";
 export const MUSIC_STATE_KEY = "rodeo.fallout.music/state";
-export const MUSIC_LIBRARY_URL = new URL("music/library.json", import.meta.url);
+export const MUSIC_LIBRARY_URL = new URL("../music/library.json", import.meta.url);
 
 export function emptyMusicState() {
   return {

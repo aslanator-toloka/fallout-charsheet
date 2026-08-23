@@ -1,0 +1,21 @@
+{
+  "name": "Fallout Classic: музыка",
+  "version": "1.0.0",
+  "manifest_version": 1,
+  "description": "Синхронная музыка и окружение для всей комнаты",
+  "icon": "https://aslanator-toloka.github.io/fallout-charsheet/music-extension/icon.svg",
+  "background_url": "https://aslanator-toloka.github.io/fallout-charsheet/music-extension/background.html",
+  "permissions": [
+    {
+      "name": "autoplay",
+      "reason": "Проигрывать выбранную Смотрителем музыку всем участникам комнаты"
+    }
+  ],
+  "action": {
+    "title": "Музыка",
+    "icon": "https://aslanator-toloka.github.io/fallout-charsheet/music-extension/icon.svg",
+    "popover": "https://aslanator-toloka.github.io/fallout-charsheet/music-extension/index.html",
+    "height": 720,
+    "width": 400
+  }
+}
