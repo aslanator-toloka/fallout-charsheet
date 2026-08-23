@@ -1,0 +1,272 @@
+{
+  "music": [
+    {
+      "id": "adventure",
+      "label": "Adventure",
+      "icon": "🧭",
+      "color": "#e67e22",
+      "tracks": [
+        {
+          "id": "music-adventure-001",
+          "title": "01. A Kiss to Build a Dream On",
+          "file": "tracks/adventure/01. A Kiss to Build a Dream On.mp3"
+        },
+        {
+          "id": "music-adventure-002",
+          "title": "Bing Crosby and The Andrews Sisters - Don t Fence Me In",
+          "file": "tracks/adventure/Bing Crosby and The Andrews Sisters - Don t Fence Me In.flac"
+        },
+        {
+          "id": "music-adventure-003",
+          "title": "Nat King Cole - Orange Colored Sky",
+          "file": "tracks/adventure/Nat King Cole - Orange Colored Sky.flac"
+        },
+        {
+          "id": "music-adventure-004",
+          "title": "Nat King Cole Trio - Smile",
+          "file": "tracks/adventure/Nat King Cole Trio - Smile.flac"
+        },
+        {
+          "id": "music-adventure-005",
+          "title": "Roy Brown - Butcher Pete",
+          "file": "tracks/adventure/Roy Brown - Butcher Pete.flac"
+        },
+        {
+          "id": "music-adventure-006",
+          "title": "The Ink Spots - I Don't Want to Set the World on Fire",
+          "file": "tracks/adventure/The Ink Spots - I Don't Want to Set the World on Fire.flac"
+        },
+        {
+          "id": "music-adventure-007",
+          "title": "The Ink Spots - Maybe",
+          "file": "tracks/adventure/The Ink Spots - Maybe.flac"
+        },
+        {
+          "id": "music-adventure-008",
+          "title": "The Ink Spots - We'll Meet Again",
+          "file": "tracks/adventure/The Ink Spots - We'll Meet Again.flac"
+        }
+      ]
+    },
+    {
+      "id": "mystic",
+      "label": "Mystic",
+      "icon": "👁",
+      "color": "#8e44ad",
+      "tracks": [
+        {
+          "id": "music-mystic-001",
+          "title": "06. Vats of Goo (Broken Hills, Vault 13, Sierra Army Depot)",
+          "file": "tracks/mystic/06. Vats of Goo  (Broken Hills, Vault 13, Sierra Army Depot).mp3"
+        }
+      ]
+    },
+    {
+      "id": "castle",
+      "label": "Castle",
+      "icon": "🏰",
+      "color": "#607080",
+      "tracks": []
+    },
+    {
+      "id": "battle",
+      "label": "Battle",
+      "icon": "⚔",
+      "color": "#c0392b",
+      "tracks": [
+        {
+          "id": "music-battle-001",
+          "title": "07. Ambush",
+          "file": "tracks/battle/07. Ambush.mp3"
+        },
+        {
+          "id": "music-battle-002",
+          "title": "08. Never Surrender",
+          "file": "tracks/battle/08. Never Surrender.mp3"
+        },
+        {
+          "id": "music-battle-003",
+          "title": "09. Metal on Metal",
+          "file": "tracks/battle/09. Metal on Metal.mp3"
+        },
+        {
+          "id": "music-battle-004",
+          "title": "11. Think Fast, Shoot Faster",
+          "file": "tracks/battle/11. Think Fast, Shoot Faster.mp3"
+        },
+        {
+          "id": "music-battle-005",
+          "title": "12. Chance to Hit",
+          "file": "tracks/battle/12. Chance to Hit.mp3"
+        }
+      ]
+    },
+    {
+      "id": "boss",
+      "label": "Boss",
+      "icon": "☠",
+      "color": "#7d1128",
+      "tracks": []
+    },
+    {
+      "id": "sad",
+      "label": "Sad",
+      "icon": "💔",
+      "color": "#5b7db1",
+      "tracks": []
+    },
+    {
+      "id": "creepy",
+      "label": "Creepy",
+      "icon": "👻",
+      "color": "#1abc9c",
+      "tracks": []
+    },
+    {
+      "id": "corporate",
+      "label": "Corporate",
+      "icon": "👑",
+      "color": "#d4af37",
+      "tracks": []
+    },
+    {
+      "id": "bandit",
+      "label": "Bandit",
+      "icon": "🥷",
+      "color": "#d35400",
+      "tracks": [
+        {
+          "id": "music-bandit-001",
+          "title": "04. Khans of New California (The Den, Mercenaries' Cave)",
+          "file": "tracks/bandit/04. Khans of New California  (The Den, Mercenaries' Cave).mp3"
+        }
+      ]
+    },
+    {
+      "id": "forest",
+      "label": "Forest",
+      "icon": "🌲",
+      "color": "#27ae60",
+      "tracks": []
+    },
+    {
+      "id": "river",
+      "label": "River",
+      "icon": "🌊",
+      "color": "#1abc9c",
+      "tracks": []
+    },
+    {
+      "id": "sea",
+      "label": "Sea",
+      "icon": "⚓",
+      "color": "#1c5d99",
+      "tracks": []
+    },
+    {
+      "id": "magic",
+      "label": "Magic",
+      "icon": "✨",
+      "color": "#2980b9",
+      "tracks": [
+        {
+          "id": "music-magic-001",
+          "title": "Paul Anka - Put Your Head on My Shoulder",
+          "file": "tracks/magic/Paul Anka - Put Your Head on My Shoulder.flac"
+        }
+      ]
+    },
+    {
+      "id": "mountains",
+      "label": "Mountains",
+      "icon": "⛰",
+      "color": "#7f8c8d",
+      "tracks": []
+    },
+    {
+      "id": "desert",
+      "label": "Desert",
+      "icon": "☀",
+      "color": "#d4a017",
+      "tracks": [
+        {
+          "id": "music-desert-001",
+          "title": "03. Moribund World (Klamath)",
+          "file": "tracks/desert/03. Moribund World  (Klamath).mp3"
+        }
+      ]
+    },
+    {
+      "id": "dungeon",
+      "label": "Dungeon",
+      "icon": "🕳",
+      "color": "#6c4a7f",
+      "tracks": []
+    },
+    {
+      "id": "tavern",
+      "label": "Tavern",
+      "icon": "🍺",
+      "color": "#d4620a",
+      "tracks": []
+    },
+    {
+      "id": "hollow-knight",
+      "label": "Hollow Knight",
+      "icon": "🐛",
+      "color": "#37649f",
+      "tracks": []
+    }
+  ],
+  "ambience": [
+    {
+      "id": "forest",
+      "label": "Forest",
+      "icon": "🌲",
+      "color": "#27ae60",
+      "tracks": []
+    },
+    {
+      "id": "tavern",
+      "label": "Tavern",
+      "icon": "🍺",
+      "color": "#d4620a",
+      "tracks": []
+    },
+    {
+      "id": "storm",
+      "label": "Storm",
+      "icon": "⛈",
+      "color": "#536878",
+      "tracks": []
+    },
+    {
+      "id": "rain",
+      "label": "Rain",
+      "icon": "🌧",
+      "color": "#5b7db1",
+      "tracks": []
+    },
+    {
+      "id": "river",
+      "label": "River",
+      "icon": "🌊",
+      "color": "#1abc9c",
+      "tracks": []
+    },
+    {
+      "id": "ocean",
+      "label": "Ocean",
+      "icon": "🐟",
+      "color": "#2980b9",
+      "tracks": []
+    },
+    {
+      "id": "windy",
+      "label": "Windy",
+      "icon": "🌬",
+      "color": "#95a5a6",
+      "tracks": []
+    }
+  ]
+}

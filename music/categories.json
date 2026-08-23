@@ -1,0 +1,31 @@
+{
+  "music": [
+    {"id": "adventure", "label": "Adventure", "icon": "🧭", "color": "#e67e22"},
+    {"id": "mystic", "label": "Mystic", "icon": "👁", "color": "#8e44ad"},
+    {"id": "castle", "label": "Castle", "icon": "🏰", "color": "#607080"},
+    {"id": "battle", "label": "Battle", "icon": "⚔", "color": "#c0392b"},
+    {"id": "boss", "label": "Boss", "icon": "☠", "color": "#7d1128"},
+    {"id": "sad", "label": "Sad", "icon": "💔", "color": "#5b7db1"},
+    {"id": "creepy", "label": "Creepy", "icon": "👻", "color": "#1abc9c"},
+    {"id": "corporate", "label": "Corporate", "icon": "👑", "color": "#d4af37"},
+    {"id": "bandit", "label": "Bandit", "icon": "🥷", "color": "#d35400"},
+    {"id": "forest", "label": "Forest", "icon": "🌲", "color": "#27ae60"},
+    {"id": "river", "label": "River", "icon": "🌊", "color": "#1abc9c"},
+    {"id": "sea", "label": "Sea", "icon": "⚓", "color": "#1c5d99"},
+    {"id": "magic", "label": "Magic", "icon": "✨", "color": "#2980b9"},
+    {"id": "mountains", "label": "Mountains", "icon": "⛰", "color": "#7f8c8d"},
+    {"id": "desert", "label": "Desert", "icon": "☀", "color": "#d4a017"},
+    {"id": "dungeon", "label": "Dungeon", "icon": "🕳", "color": "#6c4a7f"},
+    {"id": "tavern", "label": "Tavern", "icon": "🍺", "color": "#d4620a"},
+    {"id": "hollow-knight", "label": "Hollow Knight", "icon": "🐛", "color": "#37649f"}
+  ],
+  "ambience": [
+    {"id": "forest", "label": "Forest", "icon": "🌲", "color": "#27ae60"},
+    {"id": "tavern", "label": "Tavern", "icon": "🍺", "color": "#d4620a"},
+    {"id": "storm", "label": "Storm", "icon": "⛈", "color": "#536878"},
+    {"id": "rain", "label": "Rain", "icon": "🌧", "color": "#5b7db1"},
+    {"id": "river", "label": "River", "icon": "🌊", "color": "#1abc9c"},
+    {"id": "ocean", "label": "Ocean", "icon": "🐟", "color": "#2980b9"},
+    {"id": "windy", "label": "Windy", "icon": "🌬", "color": "#95a5a6"}
+  ]
+}
